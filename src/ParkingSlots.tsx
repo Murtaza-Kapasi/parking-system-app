@@ -44,6 +44,7 @@ export default function ParkingSlots() {
         }
 
         fetchlotandslots();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [])
 
     const slotUpdate = (slotId: number, statusUpd: string) => {

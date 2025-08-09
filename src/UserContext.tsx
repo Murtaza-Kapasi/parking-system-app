@@ -1,10 +1,13 @@
 import { createContext, useContext, useEffect, useState} from "react";
 import type { ReactNode } from "react";
 import { supabase } from "./SupabaseClient";
+import { toast } from "sonner";
 
 type UserType = {
     id: string,
+    name: string,
     email: string
+    role: string,
 }
 
 
@@ -17,12 +20,25 @@ export function UserProvider({children}: {children: ReactNode}) {
     useEffect(() => {
         const getUser = async () => {
             const { data : { session } } = await supabase.auth.getSession();
-            console.log("session:",session?.user.id)
+            
             if(session?.user) {
-                setUser({
-                    id: session.user.id,
-                    email: session.user.email ?? "",
-                })
+                const { data: profiles, error } = await supabase
+                .from('profiles')
+                .select("*")
+                .eq("id", session.user.id)
+                .single()
+
+                if ( error ) {
+                    toast.error("Error Getting User");
+                    return 
+                } else {
+                    setUser({
+                        id: session.user.id,
+                        name: profiles.name,
+                        email: session.user.email ?? "",
+                        role: profiles.role
+                    })
+                }
             }
             setLoading(false)
         }

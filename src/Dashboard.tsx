@@ -2,11 +2,16 @@ import { useEffect, useState } from "react"
 import { supabase } from "./SupabaseClient"
 import ParkingLot from "./ParkingLot";
 import Header from "./Header";
+import { toast } from "sonner";
 
 export type ParkLotType = {
     id: number,
     name: string,
     location: string,
+    parking_slots: {
+        id: number,
+        status: string
+    }
     created_at: string,
 }
 
@@ -17,12 +22,12 @@ export default function Dashboard() {
         const getParkingLots = async () => {
             const { data, error } = await supabase
             .from('parking_lots')
-            .select('*')
+            .select(`*, parking_slots!inner (id, status)`)
 
             if (error) {
-                console.error("Supabase error:", error);
+                toast.error(`Supabase error: ${error}`);
             } else {
-                console.log("Fetched lots:", data);
+                // console.log("Fetched lots:", data);
                 setParkinglots(data);
             }
         }
@@ -30,7 +35,6 @@ export default function Dashboard() {
         getParkingLots();
     }, [])
     
-
     return (
         <>
         <Header
@@ -39,7 +43,7 @@ export default function Dashboard() {
             {parkinglots ? (
                 <div className="grid grid-cols-3 gap-4">
                     {parkinglots.map(lot => (
-                        <ParkingLot data={lot} />
+                        <ParkingLot key={lot.id} data={lot} />
                     ))}
                 </div>    
             ): (

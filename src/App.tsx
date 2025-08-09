@@ -1,8 +1,5 @@
-import { Outlet } from "react-router-dom";
-import Logout from "./Logout";
-import { SidebarProvider, Sidebar, SidebarContent, SidebarFooter, SidebarHeader } from "./components/ui/sidebar";
 import { UserProvider } from "./UserContext";
-import NavigationItem from "./NavigationItem";
+import SidebarData from "./SidebarData";
 
 export default function App() {
 	// const navigate = useNavigate();
@@ -21,32 +18,8 @@ export default function App() {
 
   	return (
 		<UserProvider>
-		<div>
-			<SidebarProvider>
-				<Sidebar>
-					<SidebarHeader>
-						Murtaza
-					</SidebarHeader>
-					<SidebarContent className="p-2">
-						<nav>
-							<ul>
-								<li>
-									<NavigationItem to="/" label="Dashboard" />
-								</li>
-								<li>
-									<NavigationItem to="bookings" label="My Bookings" />
-								</li>
-							</ul>
-						</nav>
-					</SidebarContent>
-					<SidebarFooter>
-						<Logout />
-					</SidebarFooter>
-				</Sidebar>
-				<main className="grow">
-					<Outlet  />
-				</main>
-				</SidebarProvider>
+			<div>
+				<SidebarData />
 			</div>
 		</UserProvider>
   );
